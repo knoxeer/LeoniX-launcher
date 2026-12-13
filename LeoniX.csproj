@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>LeoniX</AssemblyName>
+    <Version>0.1.0</Version>
+    <InformationalVersion>0.1B</InformationalVersion>
+    <ApplicationIcon>assets\logo.ico</ApplicationIcon>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+    <PlatformTarget>x64</PlatformTarget>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="assets\logo.png" />
+    <Resource Include="assets\*.ttf" />
+    <EmbeddedResource Include="languages.txt" LogicalName="languages.txt" />
+    <Content Include="assets\LeoniX.Network.dll;assets\xinput1_4.dll" CopyToOutputDirectory="PreserveNewest" Link="multiplayer\%(Filename)%(Extension)" />
+    <!-- The multiplayer built by the Leonix-multiplayer project. Shipped only when the file is in assets. -->
+    <Content Include="assets\LeoniX.Multiplayer.dll" Condition="Exists('assets\LeoniX.Multiplayer.dll')" CopyToOutputDirectory="PreserveNewest" Link="multiplayer\LeoniX.Multiplayer.dll" />
+    <!-- leonix_framework next to the launcher: the mods and maps that are ticked right after installation. -->
+    <Content Include="assets\LeoniX.Multiplayer.dll" Condition="Exists('assets\LeoniX.Multiplayer.dll')" CopyToOutputDirectory="PreserveNewest" Link="leonix_framework\dll_mods\LeoniX Multiplayer.dll" />
+    <Content Include="assets\LeoniX.SobeIt.dll" CopyToOutputDirectory="PreserveNewest" Link="leonix_framework\dll_mods\LeoniX SobeIt.dll" />
+    <Content Include="assets\custom_maps\*.lxmap" CopyToOutputDirectory="PreserveNewest" Link="leonix_framework\custom_maps\%(Filename)%(Extension)" />
+    <Content Include="leonix_coop_server.py" CopyToOutputDirectory="PreserveNewest" Link="server\leonix_coop_server.py" />
+    <Content Include="leonix_bots.py" CopyToOutputDirectory="PreserveNewest" Link="server\leonix_bots.py" />
+    <!-- The program part of .lxmap maps: players add only the map file. -->
+    <Content Include="assets\maps-engine\*" CopyToOutputDirectory="PreserveNewest" Link="maps-engine\%(Filename)%(Extension)" />
+    <Compile Remove="Installer.cs" />
+  </ItemGroup>
+</Project>

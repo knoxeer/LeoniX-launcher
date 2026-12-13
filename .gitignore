@@ -1,0 +1,5 @@
+bin/
+obj/
+dist/
+.vs/
+assets/LeoniX.Multiplayer.dll
